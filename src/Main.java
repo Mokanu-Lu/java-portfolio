@@ -1,93 +1,35 @@
-import java.util.Scanner;
-
 public class Main {
     public static void main(String[] args) {
+        do {
+            System.out.println("Ведите первое число: ");
+            if (!InputReader.readNextDouble()) {
+                break;
+            }
+            double firstNumber = InputReader.returnNumber();
 
-        // ### Переменные ###
-        double firstNumber;
-        double secondNumber;
-        char operation;
-        double result;
-        String exit;
+            System.out.println("Ведите оператор(+, -, *, /): ");
+            if (!InputReader.readNextOperation()) {
+                break;
+            }
+            char operator = InputReader.returnOperator();
 
-        // ### Сканер ###
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("Для выхода в любой момент введите 'exit'");
-        while (true) {
-            // ### Работа с первым числом ###
-            System.out.println("Введите первое число: ");
+            System.out.println("Ведите второе число: ");
+            double secondNumber;
             while (true) {
                 try {
-                    String input = scanner.nextLine().trim().split(" ")[0];
-                    if (input.equals("exit")){
+                    if (!InputReader.readNextDouble()){
                         return;
                     }
-                    firstNumber = Double.parseDouble(input);
-                    break;
-                } catch (NumberFormatException e) {
-                    System.out.println("Некорректное число. Введите еще раз: ");
-                }
-            }
-            // ### Работа с оператором ###
-            System.out.println("Введите операцию (+, -, *, /): ");
-            while (true) {
-                String input = scanner.nextLine().trim().split(" ")[0];
-                if (input.equals("exit")) {
-                    return;
-                }
-                if (input.isEmpty()) {
-                    System.out.println("Вы ничего не ввели. Введите операцию: ");
+                    secondNumber = InputReader.returnNumber();
+                    double result = Calculator.calculate(operator, firstNumber, secondNumber);
+                    System.out.println("Результат: " + result);
+                } catch (ArithmeticException e) {
+                    System.out.println(e.getMessage());
                     continue;
                 }
-                operation = input.charAt(0);
-                if (operation == '+' || operation == '-' ||
-                        operation == '*' || operation == '/') {
-                    break;
-                } else {
-                    System.out.println("Некорректный оператор. Введите еще раз: ");
-                }
+                break;
             }
-            // ### Работа со вторым числом ###
-            System.out.println("Введите второе число: ");
-            while (true) {
-                try {
-                    String input = scanner.nextLine().trim().split(" ")[0];
-                    if (input.equals("exit")){
-                        return;
-                    }
-                    secondNumber = Double.parseDouble(input);
-                    //### Деление на ноль ###
-                    if (operation == '/' && secondNumber == 0) {
-                        System.out.println("Нельзя делить на ноль. Введите другое число: ");
-                        continue;
-                    }
-                    break;
-                } catch (NumberFormatException e) {
-                    System.out.println("Некорректное число. Введите еще раз: ");
-                }
+        } while (!Exit.isConfirm());
 
-            }
-            // ### Операции ###
-            switch (operation) {
-                case '+' -> result = firstNumber  + secondNumber;
-                case '-' -> result = firstNumber  - secondNumber;
-                case '*' -> result = firstNumber  * secondNumber;
-                case '/' -> result = firstNumber  / secondNumber;
-                default -> throw new IllegalStateException("Ошибка оператора");
-            }
-            // ### Вывод ответа ###
-            System.out.println(firstNumber + " " + operation + " " + secondNumber + " = " + result);
-
-            // ### Выход и подтверждение ###
-            while (true) {
-                System.out.println("Продолжить? (да/нет): ");
-                exit = scanner.nextLine().trim();
-                if (exit.equals("да")) {
-                    break;
-                }  if (exit.equals("нет") || exit.equals("exit")) {
-                    return;
-                }
-            }
-        }
     }
 }
